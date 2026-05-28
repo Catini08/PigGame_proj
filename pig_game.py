@@ -28,42 +28,37 @@ while True:
     else: 
         print("must be a number.")
 
-max_score = 20
-player_scores = [0 for i in range(players)]
+max_score = 10
+player_scores = [0 for m in range(players)]
+endgame = 0
 
-while max(player_scores) < max_score:
+while endgame == 0:
     for i in range(players):
-        clear()
+        if max(player_scores) < max_score: # checks for winner mid match    
+            clear()
+            scoreboard = "------------------------Scoreboard------------------------\n" # defines a scoreboard
+            for n in range(players):
+                scoreboard += f"Player {n + 1}: {player_scores[n]}  "
+            scoreboard += "\n"
 
-        for s in range(players): # checks for a winner
-                if player_scores[s] >= max_score:
-                    break
+            print(scoreboard) # main interface 
+            roll_conf = input(f"\n  Player {i + 1} \n\n  wanna roll? (y): ")
+            if roll_conf.lower() == "y":
+                value = roll()
+                player_scores[i] += value
+                print(f"\nRolled {value}!")
+                enter = input("Press [ENTER] to continue")
+            else:
+                print("invalid input.")
+                enter = input()
+                continue
 
-
-        scoreboard = "------------------------Scoreboard------------------------\n" #builds a scoreboard
-        for n in range(players):
-            scoreboard += f"Player {n + 1}: {player_scores[n]}  "
-        scoreboard += "\n"
-
-        print(scoreboard)
-        roll_conf = input(f"\n  Player {i + 1} \n\n  wanna roll? (y): ")
-        if roll_conf.lower() == "y":
-            value = roll()
-            player_scores[i] += value
-            print(f"\nRolled {value}!")
-            enter = input("Press [ENTER] to continue")
-
-            scoreboard = "--------Scoreboard-------- \n"
-            continue
         else:
-            print("invalid input.")
-            enter = input()
+            def winner(): #names a winner
+                for k in range(players):
+                    if player_scores[k] >= max_score: 
+                        return f"Player {k + 1}"
+            clear()
+            print(f"{winner()} is the winner!")
+            endgame = 1
             continue
-
-def winner(): #names a winner
-    for k in range(players):
-        if player_scores[k] >= max_score: 
-            return f"Player {k + 1}"
-
-clear()
-print(f"{winner()} is the winner!")
