@@ -24,9 +24,9 @@ while True:
         if 2 <= players <= 4:
             break
         else:
-            print("must be between 2 - 4.")
+            print("Must be between 2 - 4.")
     else: 
-        print("must be a number.")
+        print("Must be a number.")
 
 max_score = 12
 player_scores = [0 for m in range(players)]
@@ -49,12 +49,12 @@ while endgame == 0:
                 print(f"\nRolled {value}!")
                 enter = input("Press [ENTER] to continue")
             else:
-                print("invalid input.")
+                print("Invalid input.")
                 enter = input()
                 continue
 
         else:
-            def winner(): #names a winner
+            def winner(): # finds a winner
                 for k in range(players):
                     if player_scores[k] >= max_score: 
                         return f"Player {k + 1}"
