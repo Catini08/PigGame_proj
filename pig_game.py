@@ -28,7 +28,7 @@ while True:
     else: 
         print("must be a number.")
 
-max_score = 10
+max_score = 12
 player_scores = [0 for m in range(players)]
 endgame = 0
 
