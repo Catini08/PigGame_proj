@@ -14,9 +14,9 @@ def roll():
     return roll_res
 
 
-value = roll()
+value = 0
 
-while True:
+while True: # mandatory player number choice loop
     clear()
     players = input("Enter the number of players (2 - 4): ")
     if players.isdigit():
@@ -35,34 +35,45 @@ endgame = 0
 while endgame == 0:
     for i in range(players):
         if max(player_scores) < max_score: # checks for winner mid match    
-            clear()
-            scoreboard = "------------------------Scoreboard------------------------\n" # defines a scoreboard
-            for n in range(players):
-                scoreboard += f"Player {n + 1}: {player_scores[n]}  "
-            scoreboard += "\n"
             while value != 1:
+                clear()
+                scoreboard = "------------------------Scoreboard------------------------\n" # defines a scoreboard
+                for n in range(players):
+                    scoreboard += f"Player {n + 1}: {player_scores[n]}  "
+                scoreboard += "\n"
+
                 print(scoreboard) # rolling prompt 
-                roll_conf = input(f"\n  Player {i + 1} \n\n  wanna roll? (Y): ")
+                roll_conf = input(f"\n  [Player {i + 1}] \n\n  Wanna roll? (Y): ")
                 if roll_conf.lower() == "y":
                     value = roll()
                     player_scores[i] += value
                     print(f"\nRolled {value}!")
+                    passing = False
                     enter = input("Press [ENTER] to continue")
+                    if max(player_scores) >= max_score:
+                        break
                         
                 else:
-                    if i == 0:
-                        next_player = 2
-                    else:
-                        next_player = 1
-                    print(f"Ok. Player {next_player}'s turn. [ENTER]")
-                    enter = input()
-                    continue
+                    def next_player(loop_place): # evaluates next player
+                        if loop_place + 1 == players:
+                            return 1
+                        else:
+                            return loop_place + 2
 
-            player_scores[i] = 0
-            value = 0
-            print("Rolled a 1, turn done! [ENTER]")
-            enter = input()
-            continue
+                    print(f"Ok. Player {next_player(i)}'s turn. [ENTER]")
+                    passing = True
+                    enter = input()
+                    break
+
+            if passing == True or max(player_scores) >= max_score:
+                continue
+            else:
+                player_scores[i] = 0
+                value = 0
+                clear()
+                print("Rolled a 1, turn done! [ENTER]")
+                enter = input()
+                continue
 
         else:
             def winner(): # finds a winner
