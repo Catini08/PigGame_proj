@@ -28,7 +28,7 @@ while True:
     else: 
         print("Must be a number.")
 
-max_score = 12
+max_score = 20
 player_scores = [0 for m in range(players)]
 endgame = 0
 
@@ -40,18 +40,29 @@ while endgame == 0:
             for n in range(players):
                 scoreboard += f"Player {n + 1}: {player_scores[n]}  "
             scoreboard += "\n"
+            while value != 1:
+                print(scoreboard) # rolling prompt 
+                roll_conf = input(f"\n  Player {i + 1} \n\n  wanna roll? (Y): ")
+                if roll_conf.lower() == "y":
+                    value = roll()
+                    player_scores[i] += value
+                    print(f"\nRolled {value}!")
+                    enter = input("Press [ENTER] to continue")
+                        
+                else:
+                    if i == 0:
+                        next_player = 2
+                    else:
+                        next_player = 1
+                    print(f"Ok. Player {next_player}'s turn. [ENTER]")
+                    enter = input()
+                    continue
 
-            print(scoreboard) # main interface 
-            roll_conf = input(f"\n  Player {i + 1} \n\n  wanna roll? (y): ")
-            if roll_conf.lower() == "y":
-                value = roll()
-                player_scores[i] += value
-                print(f"\nRolled {value}!")
-                enter = input("Press [ENTER] to continue")
-            else:
-                print("Invalid input.")
-                enter = input()
-                continue
+            player_scores[i] = 0
+            value = 0
+            print("Rolled a 1, turn done! [ENTER]")
+            enter = input()
+            continue
 
         else:
             def winner(): # finds a winner
