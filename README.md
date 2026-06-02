@@ -1,4 +1,6 @@
-# Pig - how the game works
+# Pig - simple dice game
+
+## How the game works
 Pig is a dice game based on pure luck. Each player rolls a dice and add up the value, except if that player rolls a 1 - when that happens, the player's score goes to 0. The game ends when one of the players hit a previously set maximum score. The player who reaches the max score first is the winner. 
 
 ## The repo
